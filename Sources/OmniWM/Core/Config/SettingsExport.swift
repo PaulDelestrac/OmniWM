@@ -113,6 +113,7 @@ struct SettingsExport: Equatable {
     var statusBarUseWorkspaceId: Bool
     var commandPaletteLastMode: String
     var animationsEnabled: Bool
+    var ignoreInsetsMode: String
 
     var clipboardHistoryEnabled: Bool
     var clipboardMaxItems: Int
@@ -217,6 +218,7 @@ extension SettingsExport {
             statusBarUseWorkspaceId: false,
             commandPaletteLastMode: CommandPaletteMode.windows.rawValue,
             animationsEnabled: true,
+            ignoreInsetsMode: IgnoreInsetsMode.none.rawValue,
             clipboardHistoryEnabled: false,
             clipboardMaxItems: 200,
             clipboardMaxItemBytes: 8_388_608,

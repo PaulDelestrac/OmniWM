@@ -151,6 +151,21 @@ struct GeneralSettingsTab: View {
                 }
 
                 Divider()
+
+                Picker("Ignore System Insets", selection: $settings.ignoreInsetsMode) {
+                    ForEach(IgnoreInsetsMode.allCases, id: \.self) { mode in
+                        Text(mode.displayName).tag(mode)
+                    }
+                }
+                .onChange(of: settings.ignoreInsetsMode) { _, _ in
+                    controller.layoutRefreshController.requestRelayout(reason: .gapsChanged)
+                }
+
+                Text("Controls which macOS system insets (Dock, menu bar) are excluded from the layout area.")
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+
+                Divider()
                 Text("Scroll Gestures").font(.subheadline).foregroundColor(.secondary)
 
                 Toggle("Enable Scroll Gestures", isOn: $settings.scrollGestureEnabled)

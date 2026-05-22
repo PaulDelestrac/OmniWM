@@ -312,6 +312,10 @@ final class SettingsStore {
         didSet { scheduleSave() }
     }
 
+    var ignoreInsetsMode = IgnoreInsetsMode(rawValue: SettingsStore.defaultExport.ignoreInsetsMode) ?? .none {
+        didSet { scheduleSave() }
+    }
+
     var clipboardHistoryEnabled = SettingsStore.defaultExport.clipboardHistoryEnabled {
         didSet { scheduleSave() }
     }
@@ -560,6 +564,7 @@ final class SettingsStore {
             statusBarUseWorkspaceId: statusBarUseWorkspaceId,
             commandPaletteLastMode: commandPaletteLastMode.rawValue,
             animationsEnabled: animationsEnabled,
+            ignoreInsetsMode: ignoreInsetsMode.rawValue,
             clipboardHistoryEnabled: clipboardHistoryEnabled,
             clipboardMaxItems: clipboardMaxItems,
             clipboardMaxItemBytes: clipboardMaxItemBytes,
@@ -672,6 +677,7 @@ final class SettingsStore {
         statusBarUseWorkspaceId = export.statusBarUseWorkspaceId
         commandPaletteLastMode = CommandPaletteMode(rawValue: export.commandPaletteLastMode) ?? .windows
         animationsEnabled = export.animationsEnabled
+        ignoreInsetsMode = IgnoreInsetsMode(rawValue: export.ignoreInsetsMode) ?? .none
         clipboardHistoryEnabled = export.clipboardHistoryEnabled
         clipboardMaxItems = export.clipboardMaxItems
         clipboardMaxItemBytes = export.clipboardMaxItemBytes

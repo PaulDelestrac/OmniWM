@@ -610,13 +610,31 @@ final class WMController {
 
     func insetWorkingFrame(for monitor: Monitor) -> CGRect {
         let scale = NSScreen.screens.first(where: { $0.displayId == monitor.displayId })?.backingScaleFactor ?? 2.0
+        // Use visibleFrame by default; selectively restore frame extents based on ignoreInsetsMode.
+        let baseFrame: CGRect
+        switch settings.ignoreInsetsMode {
+        case .none:
+            baseFrame = monitor.visibleFrame
+        case .ignoreDock:
+            // Restore full frame extents except the top, which stays at visibleFrame.maxY (menu bar boundary).
+            // This works for Dock on any side (bottom, left, right).
+            baseFrame = CGRect(x: monitor.frame.minX, y: monitor.frame.minY,
+                               width: monitor.frame.width,
+                               height: monitor.visibleFrame.maxY - monitor.frame.minY)
+        case .ignoreMenuBar:
+            baseFrame = CGRect(x: monitor.visibleFrame.minX, y: monitor.visibleFrame.minY,
+                               width: monitor.visibleFrame.width,
+                               height: monitor.frame.maxY - monitor.visibleFrame.minY)
+        case .ignoreAll:
+            baseFrame = monitor.frame
+        }
         let resolved = settings.resolvedBarSettings(for: monitor)
         let reservedTopInset = WorkspaceBarGeometry.resolve(
             monitor: monitor,
             resolved: resolved,
             isVisible: isWorkspaceBarVisible(on: monitor, resolved: resolved)
         ).reservedTopInset
-        return insetWorkingFrame(from: monitor.visibleFrame, scale: scale, reservedTopInset: reservedTopInset)
+        return insetWorkingFrame(from: baseFrame, scale: scale, reservedTopInset: reservedTopInset)
     }
 
     func insetWorkingFrame(from frame: CGRect, scale: CGFloat = 2.0, reservedTopInset: CGFloat = 0) -> CGRect {
