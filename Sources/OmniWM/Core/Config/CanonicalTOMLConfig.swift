@@ -30,6 +30,7 @@ struct CanonicalTOMLConfig: Codable, Equatable {
         var updateChecksEnabled: Bool
         var ipcEnabled: Bool
         var animationsEnabled: Bool
+        var ignoreInsetsMode: String?
     }
 
     struct Focus: Codable, Equatable {
@@ -175,7 +176,8 @@ extension CanonicalTOMLConfig {
             preventSleepEnabled: export.preventSleepEnabled,
             updateChecksEnabled: export.updateChecksEnabled,
             ipcEnabled: export.ipcEnabled,
-            animationsEnabled: export.animationsEnabled
+            animationsEnabled: export.animationsEnabled,
+            ignoreInsetsMode: export.ignoreInsetsMode
         )
         focus = Focus(
             followsMouse: export.focusFollowsMouse,
@@ -379,6 +381,7 @@ extension CanonicalTOMLConfig {
             statusBarUseWorkspaceId: statusBar.useWorkspaceId,
             commandPaletteLastMode: state.commandPaletteLastMode,
             animationsEnabled: general.animationsEnabled,
+            ignoreInsetsMode: general.ignoreInsetsMode ?? IgnoreInsetsMode.none.rawValue,
             clipboardHistoryEnabled: clipboard.historyEnabled,
             clipboardMaxItems: clipboard.maxItems,
             clipboardMaxItemBytes: clipboard.maxItemBytes,

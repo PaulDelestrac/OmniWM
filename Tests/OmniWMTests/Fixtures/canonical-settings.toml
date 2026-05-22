@@ -48,6 +48,7 @@ top = 0.0
 animationsEnabled = true
 defaultLayoutType = "niri"
 hotkeysEnabled = true
+ignoreInsetsMode = "none"
 ipcEnabled = false
 preventSleepEnabled = false
 updateChecksEnabled = true
